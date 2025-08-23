@@ -1,6 +1,4 @@
 import arcpy
-# Set workspace explicitly (this is the SDE path you provided)
-#arcpy.env.workspace = r"Z:\D22 Digital Mapping\STUDENTS_EC\2025\Subaddresses_Student_2025\Debug.gdb"
 
 # Get parameters from the tool
 fc = arcpy.GetParameterAsText(0)
@@ -44,7 +42,7 @@ else:
     for i in range(num_units):
         unit_numbers.append(start_unit + i)
 
-if unit_numbers: #Temp solution to avoid duplicating the original row
+if unit_numbers: #workaround solution to avoid duplicating the original row
     unit_numbers = unit_numbers[1:]
 
 if len(unit_numbers) < 1:
@@ -53,7 +51,7 @@ if len(unit_numbers) < 1:
 
 # Preview Option
 if dry_run:
-    arcpy.AddMessage("🧪 Dry run mode enabled. No features will be duplicated or edited.")
+    arcpy.AddMessage("Dry run mode enabled. No features will be duplicated or edited.")
     arcpy.AddMessage(f"Would duplicate {len(unit_numbers)} rows.")
     for i in unit_numbers:
         label = f"Apartment {i}" if label_as_apartment else str(i)
@@ -105,3 +103,4 @@ edit.stopOperation()
 edit.stopEditing(True)
 
 arcpy.AddMessage("Subaddress duplication and update complete.")
+
